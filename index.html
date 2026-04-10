@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Dashboard Banner</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts for Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0f111a;
+            --text-color: #ffffff;
+            --accent-color: #00e5ff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Banner Section Styling */
+        .banner-section {
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top right, rgba(0, 229, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at bottom left, rgba(112, 0, 255, 0.05) 0%, transparent 40%);
+        }
+
+        .section-title {
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, #aeb6d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* Interactive Container: CSS Image Positioning base */
+        .interactive-container {
+            position: relative;
+            width: 100%;
+            /* Maximum width for desktop display */
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            /* Glassmorphic border */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #1e212b;
+            /* Keeps the layout neat */
+            overflow: hidden;
+        }
+
+        /* 
+           Base Image:
+           This image dictates the flow height of the container. 
+           It is relative to allow the absolute children to layer over perfectly. 
+        */
+        .base-image {
+            position: relative;
+            width: 100%;
+            height: auto;
+            display: block;
+            z-index: 1;
+        }
+
+        /* 
+           Image Layers:
+           These are placed exactly on top of the base image.
+           Opacity 0 hides them. Opacity transitions give a premium crossfade effect.
+        */
+        .image-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            z-index: 2;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-out;
+            pointer-events: none;
+            /* Events pass through to the hotspots overlay */
+        }
+
+        /* When 'active', fade in smoothly */
+        .image-layer.active {
+            opacity: 1;
+        }
+
+        /* 
+           Hotspots Overlay:
+           This invisible div sits above the image layers, holding our clickable zones.
+        */
+        .hotspots-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        /* 
+           Hotspots:
+           These are the CSS absolute positioned hover maps!
+           (They have a visible background for setup so you can position them).
+        */
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            /* EDITING STYLES: Semi-transparent blue for visibility to adjust */
+            background-color: rgba(0, 229, 255, 0.15);
+            border: 1px dashed rgba(0, 229, 255, 0.5);
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .hotspot:hover {
+            background-color: rgba(0, 229, 255, 0.35);
+        }
+
+        /* 
+           =========================================================
+           HOTSPOT POSITIONS (Adjust left, top, width, height)
+           Assuming sidebar is left ~15-20%, cards center, phone right
+           =========================================================
+        */
+        .hs-sidebar-1 {
+            top: 12%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-2 {
+            top: 19%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-3 {
+            top: 26%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-4 {
+            top: 33%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-5 {
+            top: 40%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-6 {
+            top: 47%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-7 {
+            top: 54%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-8 {
+            top: 61%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-9 {
+            top: 68%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-10 {
+            top: 75%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-11 {
+            top: 82%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        .hs-sidebar-12 {
+            top: 89%;
+            left: 2%;
+            width: 14%;
+            height: 6%;
+        }
+
+        /* General dashboard spots */
+        .hs-cards {
+            top: 25%;
+            left: 30%;
+            width: 40%;
+            height: 35%;
+        }
+
+        .hs-phone {
+            top: 20%;
+            left: 75%;
+            width: 22%;
+            height: 60%;
+        }
+
+        /* Setup instructions banner */
+        .instruction-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .instruction-box code {
+            color: var(--accent-color);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="banner-section">
+        <div class="container">
+
+            <!-- Header Text -->
+            <div class="row mb-5 text-center">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-3 section-title">Seamless Experience</h1>
+                    <p class="lead text-secondary">Interact with the dashboard elements to explore features vividly.
+                        Hover over the sidebar, cards, or phone mockups to watch the interface adapt.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Mockup Section -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="interactive-container" id="interactive-banner">
+
+                        <!-- 
+                        BASE IMAGE 
+                        Our anchor. Using dashboard-1.png as the default view.
+                    -->
+                        <img src="dashboard-1.png" class="base-image" alt="Base Desktop UI">
+
+                        <!-- 
+                        IMAGE LAYERS (Position Absolute Overlays)
+                        They crossfade on top of the base image using opacity.
+                    -->
+                        <!-- Dashboard Sidebar variants -->
+                        <img src="dashboard-1.png" class="image-layer" id="layer-dashboard-1" alt="Dashboard 1">
+                        <img src="dashboard-2.png" class="image-layer" id="layer-dashboard-2" alt="Dashboard 2">
+                        <img src="dashboard-3.png" class="image-layer" id="layer-dashboard-3" alt="Dashboard 3">
+                        <img src="dashboard-4.png" class="image-layer" id="layer-dashboard-4" alt="Dashboard 4">
+                        <img src="dashboard-5.png" class="image-layer" id="layer-dashboard-5" alt="Dashboard 5">
+                        <img src="dashboard-6.png" class="image-layer" id="layer-dashboard-6" alt="Dashboard 6">
+                        <img src="dashboard-7.png" class="image-layer" id="layer-dashboard-7" alt="Dashboard 7">
+                        <img src="dashboard-8.png" class="image-layer" id="layer-dashboard-8" alt="Dashboard 8">
+                        <img src="dashboard-9.png" class="image-layer" id="layer-dashboard-9" alt="Dashboard 9">
+                        <img src="dashboard-10.png" class="image-layer" id="layer-dashboard-10" alt="Dashboard 10">
+                        <img src="dashboard-11.png" class="image-layer" id="layer-dashboard-11" alt="Dashboard 11">
+                        <img src="dashboard-12.png" class="image-layer" id="layer-dashboard-12" alt="Dashboard 12">
+
+                        <!-- Specific component layers -->
+                        <img src="dashboard-cards.png" class="image-layer" id="layer-cards" alt="Dashboard Cards">
+                        <img src="dashboard-video.gif" class="image-layer" id="layer-phone"
+                            alt="Dashboard Animated Phone GIF">
+
+                        <!-- 
+                        HOTSPOTS OVERLAY 
+                        Invisible clickable divs mapped to coordinate zones 
+                    -->
+                        <div class="hotspots-overlay">
+                            <!-- Sidebar Hotspots. Data-target maps to the layer ID -->
+                            <div class="hotspot hs-sidebar-1" data-target="layer-dashboard-1" title="Sidebar Item 1">
+                            </div>
+                            <div class="hotspot hs-sidebar-2" data-target="layer-dashboard-2" title="Sidebar Item 2">
+                            </div>
+                            <div class="hotspot hs-sidebar-3" data-target="layer-dashboard-3" title="Sidebar Item 3">
+                            </div>
+                            <div class="hotspot hs-sidebar-4" data-target="layer-dashboard-4" title="Sidebar Item 4">
+                            </div>
+                            <div class="hotspot hs-sidebar-5" data-target="layer-dashboard-5" title="Sidebar Item 5">
+                            </div>
+                            <div class="hotspot hs-sidebar-6" data-target="layer-dashboard-6" title="Sidebar Item 6">
+                            </div>
+                            <div class="hotspot hs-sidebar-7" data-target="layer-dashboard-7" title="Sidebar Item 7">
+                            </div>
+                            <div class="hotspot hs-sidebar-8" data-target="layer-dashboard-8" title="Sidebar Item 8">
+                            </div>
+                            <div class="hotspot hs-sidebar-9" data-target="layer-dashboard-9" title="Sidebar Item 9">
+                            </div>
+                            <div class="hotspot hs-sidebar-10" data-target="layer-dashboard-10" title="Sidebar Item 10">
+                            </div>
+                            <div class="hotspot hs-sidebar-11" data-target="layer-dashboard-11" title="Sidebar Item 11">
+                            </div>
+                            <div class="hotspot hs-sidebar-12" data-target="layer-dashboard-12" title="Sidebar Item 12">
+                            </div>
+
+                            <!-- Main component hotspots -->
+                            <div class="hotspot hs-cards" data-target="layer-cards" title="View Cards"></div>
+                            <div class="hotspot hs-phone" data-target="layer-phone" title="Play Video Demo"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Helper Instructions for You (The Developer) -->
+            <!--   <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="instruction-box text-center">
+                    <h4 class="text-white mb-3">🛠 How to perfect the Hotspots</h4>
+                    <p class="text-secondary mb-2">Right now, you can see the light-blue, dotted hover zones. Edit the CSS file/block and change the <code>top</code>, <code>left</code>, <code>width</code>, and <code>height</code> percentages for each <code>.hs-*</code> class until they correctly line up with your base image's elements.</p>
+                    <hr class="border-secondary my-3">
+                    <p class="text-light mb-0 fw-bold">When you're ready to go live:</p>
+                    <p class="text-secondary small">Find the <code>.hotspot</code> CSS class and remove `background-color` and `border` so they become invisible to users!</p>
+                </div>
+            </div>
+        </div>-->
+
+        </div>
+    </section>
+
+    <!-- Vanilla JS for Interactive Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const hotspots = document.querySelectorAll('.hotspot');
+            const layers = document.querySelectorAll('.image-layer');
+            const container = document.getElementById('interactive-banner');
+
+            // Logic to fade out all layered images
+            function resetLayers() {
+                layers.forEach(layer => layer.classList.remove('active'));
+            }
+
+            // Add event listeners to hotspots
+            hotspots.forEach(hotspot => {
+                const targetId = hotspot.getAttribute('data-target');
+                const targetLayer = document.getElementById(targetId);
+
+                // Desktop hover logic
+                hotspot.addEventListener('mouseenter', () => {
+                    resetLayers(); // clear everything
+                    if (targetLayer) targetLayer.classList.add('active'); // show target
+                });
+
+                // Mobile click logic
+                hotspot.addEventListener('click', () => {
+                    resetLayers();
+                    if (targetLayer) targetLayer.classList.add('active');
+                });
+            });
+
+            // Hide special overlays when moving mouse off the entire component area
+            container.addEventListener('mouseleave', () => {
+                resetLayers();
+                // base-image always stays visible!
+            });
+        });
+    </script>
+
+</body>
+
+</html>
